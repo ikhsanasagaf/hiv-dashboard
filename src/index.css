@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-ink: #17211f;
+  --color-teal: #0e4f4a;
+  --color-teal-mid: #2f7a70;
+  --color-teal-soft: #dce9e3;
+  --color-clay: #b8542f;
+  --color-clay-dark: #8f3e22;
+  --color-line: #d8d2c6;
+  --color-muted: #5c6660;
+
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-teal);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+#konten {
+  scroll-margin-top: 5rem;
+}
+
+button,
+a,
+select,
+input,
+label[for],
+summary,
+[role="button"] {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  background-color: var(--color-teal);
+  color: var(--color-paper);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.leaflet-container {
+  background: #e8e4d9;
+  font-family: var(--font-sans);
+  isolation: isolate;
+  z-index: 0;
+}
+
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.92) brightness(1.04);
+}
+
+.leaflet-control-zoom a {
+  color: var(--color-teal);
+}
+
+.leaflet-interactive:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 1px;
+}
+
+.leaflet-control-attribution {
+  background: rgb(246 243 236 / 88%) !important;
+  color: #4b534e;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-teal);
+}
+
+.leaflet-tooltip.hiv-tooltip {
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.5rem 0.65rem;
+}
+
+.leaflet-tooltip.hiv-tooltip::before {
+  border-top-color: var(--color-ink);
+}
+
+.recharts-text {
+  font-family: var(--font-sans);
+}
+
+.recharts-surface:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+}
